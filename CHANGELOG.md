@@ -7,3 +7,4 @@
 - D-010: connected Supabase is another company's (never use); service account created in existing Keep Notes Cloud project; proposed GitHub Actions import for Phase 1.
 - D-010 accepted: owner chose OyOy Soft Supabase (separate project-scoped connector) over GitHub Actions; bucket ID confirmed.
 - Connected OyOy Soft Supabase project `ybwgrdlfkuczvytfvzqh` via connector `Supabase_KeepNotes`; verified empty. CLAUDE.md now names the only allowed Supabase connector.
+- Built Play import in Supabase: schema `play`, Edge Function `play-report-import`, daily pg_cron 06:17 UTC, Vault cron token (D-011). First run: Google auth OK, bucket 403 (access propagating). Source + SQL saved under `supabase/`. Diagram updated.

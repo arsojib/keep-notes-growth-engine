@@ -9,18 +9,18 @@
 - Decided to automate Play data via report bucket → Supabase (D-009)
 
 ## In progress
+- Play report import **built and scheduled** (schema `play`, function `play-report-import`, daily 06:17 UTC). First test 2026-12-09 23:12: Google auth OK, bucket list **403** → waiting for Play Console permission to propagate (up to ~24h). Recheck + 6-month backfill planned 2026-12-10
 - Supabase project connected: ref `ybwgrdlfkuczvytfvzqh`, connector `Supabase_KeepNotes` (verified empty, correct project)
 - Bucket ID confirmed: `pubsite__rev_03389579663493515878`
-- Google Cloud service account created: `play-reports-reader@keep-notes-48ed7.iam.gserviceaccount.com` (existing Keep Notes Cloud project, no project roles). Play Console invite pending confirmation
+- Google Cloud service account created: `play-reports-reader@keep-notes-48ed7.iam.gserviceaccount.com` (existing Keep Notes Cloud project, no project roles). invited in Play Console (owner, 2026-12-09); key stored in Supabase
 
 ## Blocked / waiting on owner
 - Bucket ID (`pubsite_prod_rev_…`) once the service account is invited
-- Owner: paste service-account key into Supabase Edge Function secret `PLAY_SA_KEY_JSON` (dashboard only, never chat)
 - RevenueCat revenue, Firebase retention, production release status, website decision, weekly video capacity
 - Approve sending PR-001 to PR-003 to the app dev session
 
 ## Next
-1. Build Play report import (Supabase tables + Edge Function), backfill 3–6 months
+1. Once access works: backfill 6 months, create readable views, verify against Play Console
 2. Create Google Sheets workbook
 3. Write `evidence-rules` skill
 4. Baseline report from imported data
@@ -31,7 +31,7 @@
 | Source | Access | Status |
 |---|---|---|
 | Play listing (public) | Web | Available |
-| Play report bucket | Service account → Supabase | Setup in progress |
+| Play report bucket | Service account → Supabase (daily) | Built; access 403 pending |
 | RevenueCat | Owner export | Waiting |
 | Firebase Analytics | Owner export | Waiting |
 | ASO Lab free tier | Web | Not yet checked |

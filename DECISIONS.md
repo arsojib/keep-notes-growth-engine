@@ -44,3 +44,7 @@ Spec §3 decisions are accepted by default and not repeated here unless changed.
 **Service account** lives in the existing Keep Notes Cloud project (`keep-notes-48ed7`) as a new, dedicated read-only account with no project roles; it does not reuse the release/CI service account.  
 **Store (owner decision):** Phase 1 Play report import uses a new Supabase project in the **OyOy Soft Supabase account**, connected to Claude as a separate custom connector scoped to that project (`project_ref`). GitHub Actions route considered and declined by owner.  
 *Reason:* the connected Supabase is not OyOy Soft's; owner prefers Supabase as the data store. Bucket ID `pubsite__rev_03389579663493515878` confirmed by owner as correct.
+
+## D-011 · 2026-12-09 · Accepted
+**Import function design.** Edge Function `play-report-import` with `verify_jwt=false` and its own check: header `x-cron-token` must match Vault secret `play_import_cron_token` (random, generated inside the DB, never seen by Claude or the owner). Data lands in schema `play` as generic rows (`data jsonb`) plus file registry; readable views are added after the real column names are seen. Only selected breakdowns are imported (installs overview/country, store performance country/traffic source, ratings overview/country, crashes overview/app version, reviews, subscriptions country). Financial sales/earnings zips skipped for now (RevenueCat is the planned revenue source).  
+*Reason:* least secret handling, idempotent, small DB, no guessing of CSV headers.
