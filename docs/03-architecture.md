@@ -93,10 +93,10 @@ flowchart LR
 | Claude Project "Keep Notes Growth" | Live | 1 | Holds spec, brief, plan, architecture |
 | Google Sheets workbook | Not created | 1 | Created in Phase 1 sprint |
 | Skills | Not built | 1 | See plan §4 |
-| Play report bucket | Service account created (`play-reports-reader@keep-notes-48ed7.iam.gserviceaccount.com`, in the app's Cloud project, no project roles); Play Console invite + bucket ID confirmation pending | 1 | D-009, D-010 |
+| Play report bucket | Service account created (`play-reports-reader@keep-notes-48ed7.iam.gserviceaccount.com`, in the app's Cloud project, no project roles); bucket `pubsite__rev_03389579663493515878` confirmed; Play Console invite pending confirmation | 1 | D-009, D-010 |
 | RevenueCat data | Owner export needed | 1 | Manual export |
 | Firebase Analytics | Exists in app | 1 | Funnel events missing, see `PRODUCT_REQUESTS.md` |
 | Scheduled tasks | Not set up | 2 | |
-| Supabase | **Not connected.** The Supabase connected to Claude belongs to another company and must not be used. OyOy Soft Supabase account to be connected later | 2 | D-005, D-010 |
+| Supabase (OyOy Soft account) | Not yet created/connected. Separate custom connector scoped to the project. The other Supabase connector belongs to another company and must never be used | 1 (raw Play reports), 2 (full schema) | D-005, D-009, D-010 |
 | Play Developer API / RevenueCat API | Not set up | 2 | Needs service account; secrets never in repo |
 | AppTweak / Appfigures MCP | Not purchased | 3 | Needs business case |

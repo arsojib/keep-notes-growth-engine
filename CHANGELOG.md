@@ -5,3 +5,4 @@
 - Repo pushed to GitHub (`arsojib/keep-notes-growth-engine`, private); Claude GitHub App given access so future sessions can push. Architecture register and build status updated.
 - Owner accepted A1–A9 (D-003 to D-008 → Accepted). Added D-009: Play report bucket → Supabase import in Phase 1. Updated plan, Phase 1 checklist, build status and architecture diagram (new planned path: bucket → Edge Function → Supabase → Claude).
 - D-010: connected Supabase is another company's (never use); service account created in existing Keep Notes Cloud project; proposed GitHub Actions import for Phase 1.
+- D-010 accepted: owner chose OyOy Soft Supabase (separate project-scoped connector) over GitHub Actions; bucket ID confirmed.

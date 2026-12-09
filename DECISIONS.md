@@ -39,8 +39,8 @@ Spec §3 decisions are accepted by default and not repeated here unless changed.
 *Alternatives:* manual CSV exports (rejected: hassle); community Play Console MCP servers (local-only, key on the Mac, Developer API lacks install/store stats; may be added later for reviews/vitals in local sessions).  
 *Effect on plan:* a minimal Supabase project (raw report tables only) moves from Phase 2 into Phase 1. Full schema stays in Phase 2. Supersedes the Phase 1 "Play Console exports (manual)" source.
 
-## D-010 · 2026-12-09 · Accepted (rule) / Proposed (store)
+## D-010 · 2026-12-09 · Accepted
 **Rule:** the Supabase account currently connected to Claude belongs to another company. The growth engine must never read or write it.  
 **Service account** lives in the existing Keep Notes Cloud project (`keep-notes-48ed7`) as a new, dedicated read-only account with no project roles; it does not reuse the release/CI service account.  
-**Proposed:** Phase 1 Play report import runs as a scheduled GitHub Actions workflow in this private repo (key in GitHub Actions secrets, CSVs in `data/play/`) instead of Supabase. Supabase (OyOy Soft account) returns in Phase 2 if a database is needed.  
-*Reason:* the connected Supabase is not OyOy Soft's; avoids a new paid project and an extra service in Phase 1.
+**Store (owner decision):** Phase 1 Play report import uses a new Supabase project in the **OyOy Soft Supabase account**, connected to Claude as a separate custom connector scoped to that project (`project_ref`). GitHub Actions route considered and declined by owner.  
+*Reason:* the connected Supabase is not OyOy Soft's; owner prefers Supabase as the data store. Bucket ID `pubsite__rev_03389579663493515878` confirmed by owner as correct.
