@@ -83,7 +83,7 @@ flowchart LR
 
 | Component | Status | Phase | Notes |
 |---|---|---|---|
-| GitHub repo | Live | 1 | `arsojib/keep-notes-growth-engine` (private) |
+| GitHub repo | Local; GitHub push pending (owner) | 1 | `arsojib/keep-notes-growth-engine` (private) |
 | Claude Project "Keep Notes Growth" | Live | 1 | Holds spec, brief, plan, architecture |
 | Google Sheets workbook | Not created | 1 | Created in Phase 1 sprint |
 | Skills | Not built | 1 | See plan §4 |
