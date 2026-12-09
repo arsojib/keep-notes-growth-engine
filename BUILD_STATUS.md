@@ -9,11 +9,12 @@
 - Decided to automate Play data via report bucket → Supabase (D-009)
 
 ## In progress
-- Google Cloud service account + Play Console access (owner, guided)
+- Google Cloud service account created: `play-reports-reader@keep-notes-48ed7.iam.gserviceaccount.com` (existing Keep Notes Cloud project, no project roles). Play Console invite pending confirmation
 
 ## Blocked / waiting on owner
 - Bucket ID (`pubsite_prod_rev_…`) once the service account is invited
-- Approval to create Supabase project `keep-notes-growth` (free tier) in org OyOy Soft
+- Choose Play data store for Phase 1: GitHub Actions → repo (recommended) or OyOy Soft Supabase (D-010)
+- Confirm bucket ID (given as `gs://pubsite__rev_03389579663493515878`, expected prefix `pubsite_prod_rev_`)
 - RevenueCat revenue, Firebase retention, production release status, website decision, weekly video capacity
 - Approve sending PR-001 to PR-003 to the app dev session
 
