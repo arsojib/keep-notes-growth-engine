@@ -1,6 +1,6 @@
 # Data-flow architecture
 
-**Last updated:** 2026-12-09 (repo created, Phase 1 not yet running)  
+**Last updated:** 2026-12-09 (repo live on GitHub, Phase 1 not yet running)  
 **Rule:** this diagram shows what runs **today**. Planned parts are dotted and marked with their phase. Update it whenever a source, tool, store, schedule or integration changes (see `CLAUDE.md`).
 
 ## Current: Phase 1 target (manual + semi-automated, £0)
@@ -83,7 +83,7 @@ flowchart LR
 
 | Component | Status | Phase | Notes |
 |---|---|---|---|
-| GitHub repo | Local; GitHub push pending (owner) | 1 | `arsojib/keep-notes-growth-engine` (private) |
+| GitHub repo | Live | 1 | `arsojib/keep-notes-growth-engine` (private) |
 | Claude Project "Keep Notes Growth" | Live | 1 | Holds spec, brief, plan, architecture |
 | Google Sheets workbook | Not created | 1 | Created in Phase 1 sprint |
 | Skills | Not built | 1 | See plan §4 |
