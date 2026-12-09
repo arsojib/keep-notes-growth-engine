@@ -97,6 +97,6 @@ flowchart LR
 | RevenueCat data | Owner export needed | 1 | Manual export |
 | Firebase Analytics | Exists in app | 1 | Funnel events missing, see `PRODUCT_REQUESTS.md` |
 | Scheduled tasks | Not set up | 2 | |
-| Supabase (OyOy Soft account) | Not yet created/connected. Separate custom connector scoped to the project. The other Supabase connector belongs to another company and must never be used | 1 (raw Play reports), 2 (full schema) | D-005, D-009, D-010 |
+| Supabase (OyOy Soft account) | **Connected 2026-12-09**: project ref `ybwgrdlfkuczvytfvzqh`, Claude connector **`Supabase_KeepNotes`** (project-scoped). Empty; no tables or functions yet. The connector named plain `Supabase` belongs to another company and must never be used | 1 (raw Play reports), 2 (full schema) | D-005, D-009, D-010 |
 | Play Developer API / RevenueCat API | Not set up | 2 | Needs service account; secrets never in repo |
 | AppTweak / Appfigures MCP | Not purchased | 3 | Needs business case |

@@ -30,6 +30,9 @@ After any change in a session:
 ## Approval gates (spec §8.2)
 Draft freely. Ask the owner before: publishing/editing the Play listing, store experiments, posting social content, replying to reviews, contacting anyone, buying anything, ad spend, app changes, analytics/privacy changes, sharing data.
 
+## Supabase
+Use only the connector **`Supabase_KeepNotes`** (OyOy Soft account, project `ybwgrdlfkuczvytfvzqh`). The connector named plain `Supabase` belongs to another company: never call it for this project.
+
 ## Secrets
 Never put credentials in files, sheets, prompts or commits. Use environment variables / a secrets manager.
 
