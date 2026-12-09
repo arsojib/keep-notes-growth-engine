@@ -3,3 +3,4 @@
 ## 2026-12-09
 - Created repo: README, CLAUDE.md rules, master spec (`docs/00`), product brief (`docs/01`), implementation plan with proposed adjustments A1–A9 (`docs/02`), data-flow architecture (`docs/03`), phase 1–3 plans, decision log D-001 to D-008, product requests PR-001 to PR-005, build status, data register headers.
 - Repo pushed to GitHub (`arsojib/keep-notes-growth-engine`, private); Claude GitHub App given access so future sessions can push. Architecture register and build status updated.
+- Owner accepted A1–A9 (D-003 to D-008 → Accepted). Added D-009: Play report bucket → Supabase import in Phase 1. Updated plan, Phase 1 checklist, build status and architecture diagram (new planned path: bucket → Edge Function → Supabase → Claude).

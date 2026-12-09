@@ -1,6 +1,6 @@
 # Data-flow architecture
 
-**Last updated:** 2026-12-09 (repo live on GitHub, Phase 1 not yet running)  
+**Last updated:** 2026-12-09 (D-009: Play report bucket → Supabase pipeline planned for Phase 1 week 1)  
 **Rule:** this diagram shows what runs **today**. Planned parts are dotted and marked with their phase. Update it whenever a source, tool, store, schedule or integration changes (see `CLAUDE.md`).
 
 ## Current: Phase 1 target (manual + semi-automated, £0)
@@ -8,7 +8,7 @@
 ```mermaid
 flowchart LR
     subgraph sources ["Data sources"]
-        playConsole[/"Play Console exports (CSV, manual)"/]
+        playBucket[/"Play report bucket (gs://pubsite_prod_rev_...)"/]
         revenueCat[/"RevenueCat revenue export"/]
         firebase[/"Firebase Analytics (existing events)"/]
         publicWeb[/"Public web: Play listings, competitor sites, Trends, ASO Lab"/]
@@ -20,9 +20,12 @@ flowchart LR
         workflows[["Workflows: aso-audit, competitor-report, weekly review, monthly review"]]
     end
 
+    ingest[["Supabase Edge Function: daily CSV import"]]
+
     subgraph memory ["Memory"]
         repo[("GitHub repo: rules, decisions, reports, status")]
-        sheets[("Google Sheets: keywords, competitors, reviews, content, experiments, metrics")]
+        sheets[("Google Sheets: keywords, competitors, reviews, content, experiments")]
+        supabase[("Supabase: raw Play reports (installs, store performance, ratings, reviews, crashes)")]
     end
 
     subgraph outputs ["Drafts"]
@@ -40,14 +43,17 @@ flowchart LR
         appDev["App dev session (new events, fixes)"]
     end
 
-    sources --> skills
+    playBucket -.->|"Service account, read-only"| ingest
+    ingest -.-> supabase
+    supabase -.->|"Read metrics"| skills
+    revenueCat & firebase & publicWeb & productBrief --> skills
     skills --> workflows
     workflows <-->|"Read and write"| sheets
     workflows <-->|"Read and write"| repo
     workflows --> listingDraft & contentDraft & reportOut & productReq
     listingDraft & contentDraft & productReq --> owner
     owner -->|"Yes"| playListing & social & appDev
-    playListing & social -.->|"Results feed next export"| playConsole
+    playListing & social -.->|"Results appear in next reports"| playBucket
     appDev -.->|"Updated brief after release"| productBrief
 
     style sources fill:#C2E5FF,stroke:#3DADFF
@@ -87,10 +93,10 @@ flowchart LR
 | Claude Project "Keep Notes Growth" | Live | 1 | Holds spec, brief, plan, architecture |
 | Google Sheets workbook | Not created | 1 | Created in Phase 1 sprint |
 | Skills | Not built | 1 | See plan §4 |
-| Play Console data | Owner export needed | 1 | Manual CSV |
+| Play report bucket → Supabase | Planned, owner setup in progress | 1 | D-009. Service account view-only; key only in Supabase secrets |
 | RevenueCat data | Owner export needed | 1 | Manual export |
 | Firebase Analytics | Exists in app | 1 | Funnel events missing, see `PRODUCT_REQUESTS.md` |
 | Scheduled tasks | Not set up | 2 | |
-| Supabase | Connected to Claude, no project yet | 2 | Default Phase 2 store (D-005) |
+| Supabase | Org "OyOy Soft" connected, no project yet | 1 (raw reports), 2 (full schema) | D-005, D-009 |
 | Play Developer API / RevenueCat API | Not set up | 2 | Needs service account; secrets never in repo |
 | AppTweak / Appfigures MCP | Not purchased | 3 | Needs business case |

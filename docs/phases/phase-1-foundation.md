@@ -9,7 +9,10 @@ An evidence-backed baseline of where Keep Notes stands (store, competitors, keyw
 ## Sprint plan
 
 ### Week 1: Baseline
-- [ ] Owner provides data (plan §6): Play Console, RevenueCat, Firebase exports; production release status; website decision; video capacity
+- [ ] Owner: Google Cloud project + service account; invite it in Play Console (view-only); send bucket ID (D-009)
+- [ ] Supabase project `keep-notes-growth` with raw report tables; Edge Function copies Play report CSVs daily; owner stores the key as a Supabase secret
+- [ ] Backfill the last 3–6 months of reports
+- [ ] Owner provides: RevenueCat export, Firebase retention, production release status, website decision, video capacity
 - [ ] Create Google Sheets workbook: `sources`, `competitors`, `keywords`, `reviews`, `content`, `experiments`, `metrics`
 - [ ] Write skill `evidence-rules`
 - [ ] Baseline report: traffic, conversion, installs by country, revenue, retention, rating, with date range and definitions. Unavailable = "unavailable"

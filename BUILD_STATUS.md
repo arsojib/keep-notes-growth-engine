@@ -1,31 +1,35 @@
 # Build status
 
-**Last updated:** 2026-12-09 · **Phase:** 1 (Foundation), not started
+**Last updated:** 2026-12-09 · **Phase:** 1 (Foundation), week 1 setup
 
 ## Done
 - Repo live on GitHub (private) and in ~/Works/Marketing Projects, with spec, product brief, implementation plan, phase docs, architecture diagram, decision log, product requests
 - Claude Project "Keep Notes Growth" set up with key docs
+- Owner accepted plan adjustments A1–A9 (D-003 to D-008)
+- Decided to automate Play data via report bucket → Supabase (D-009)
 
 ## In progress
-- Nothing
+- Google Cloud service account + Play Console access (owner, guided)
 
 ## Blocked / waiting on owner
-- Confirm plan adjustments A1–A9 (`docs/02-implementation-plan.md` §1, `DECISIONS.md` D-003 to D-008)
-- Data for baseline (plan §6): Play Console exports (90 days), RevenueCat revenue, Firebase retention, production release status, website decision, weekly video capacity
+- Bucket ID (`pubsite_prod_rev_…`) once the service account is invited
+- Approval to create Supabase project `keep-notes-growth` (free tier) in org OyOy Soft
+- RevenueCat revenue, Firebase retention, production release status, website decision, weekly video capacity
 - Approve sending PR-001 to PR-003 to the app dev session
 
 ## Next
-1. Create Google Sheets workbook
-2. Write `evidence-rules` skill
-3. Baseline report from owner exports
-4. Choose priority markets
+1. Build Play report import (Supabase tables + Edge Function), backfill 3–6 months
+2. Create Google Sheets workbook
+3. Write `evidence-rules` skill
+4. Baseline report from imported data
+5. Choose priority markets
 
 ## Data sources
 
 | Source | Access | Status |
 |---|---|---|
 | Play listing (public) | Web | Available |
-| Play Console | Owner export | Waiting |
+| Play report bucket | Service account → Supabase | Setup in progress |
 | RevenueCat | Owner export | Waiting |
 | Firebase Analytics | Owner export | Waiting |
 | ASO Lab free tier | Web | Not yet checked |

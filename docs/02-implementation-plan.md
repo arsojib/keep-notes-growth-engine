@@ -1,6 +1,6 @@
 # Implementation plan
 
-**Status:** Adjustments A1–A9 proposed by Claude, awaiting owner confirmation. Phase 1 not started.  
+**Status:** Adjustments A1–A9 accepted by owner 2026-12-09 (D-003 to D-008). Play data automation brought into Phase 1 (D-009). Phase 1 not started.  
 **Last updated:** 2026-12-09  
 **Inputs:** `00-master-specification.md` (owner), `01-product-brief.md` (app codebase, 2026-12-09)
 
@@ -39,11 +39,11 @@ Facts from `01-product-brief.md` that shape the growth work:
 | Need | Phase 1 (£0) | Phase 2 (only if needed) | Phase 3 (only with a business case) |
 |---|---|---|---|
 | Reasoning | Claude (Project "Keep Notes Growth") | Claude scheduled tasks | Claude API only if unattended calls are a proven bottleneck |
-| Store data | Play Console exports (manual CSV) | Play Developer API (reviews, listing) | — |
+| Store data | **Play report bucket → Supabase (D-009)**: installs, ratings, crashes, store performance, reviews, subscriptions | Play Developer API (latest reviews, listing read) | — |
 | Keywords | ASO Lab free tier, Google Trends, Play search | Keyword history in DB | AppTweak / Appfigures (both have Claude MCP connectors) |
 | Revenue | RevenueCat dashboard export, Play Console | RevenueCat API | — |
 | App analytics | Firebase Analytics (exists) | BigQuery export if needed | Attribution service if needed |
-| Storage | Google Sheets + this repo | Supabase (Postgres) | — |
+| Storage | Google Sheets + this repo + **minimal Supabase (raw Play reports, D-009)** | Supabase full schema | — |
 | Content | Canva/CapCut free, TikTok/Meta/YouTube Studio | Scheduler free tier | Metricool / template video |
 | Diagrams/creatives | Figma (connected) | — | — |
 
@@ -70,7 +70,7 @@ Skills are written in this repo first, then saved as Claude account skills so ev
 
 ## 6. Owner inputs needed for Phase 1
 
-1. Play Console exports, last 90 days: store listing performance (visitors, acquisitions, conversion), acquisition by country and source, ratings.
+1. One-time Google Cloud + Play Console setup for automatic report access (D-009). No recurring exports.
 2. RevenueCat (or Play) revenue for the same period: net revenue by product and country, trials, conversions, refunds.
 3. Firebase Analytics: active users and retention (D1/D7/D30) if available.
 4. Production release status of 3.2.x.
