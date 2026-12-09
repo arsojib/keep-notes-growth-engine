@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-09 · **Phase:** 1 (Foundation), not started
 
 ## Done
-- Repo created with spec, product brief, implementation plan, phase docs, architecture diagram, decision log, product requests
+- Repo live on GitHub (private) and in ~/Works/Marketing Projects, with spec, product brief, implementation plan, phase docs, architecture diagram, decision log, product requests
 - Claude Project "Keep Notes Growth" set up with key docs
 
 ## In progress
